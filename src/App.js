@@ -1,14 +1,22 @@
 
-import React from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import React, { useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link
+} from "react-router-dom";
+
 import EmployeeForm from "./components/EmployeeForm";
+import EmployeeList from "./components/EmployeeList";
+import EmployeeDetails from "./components/EmployeeDetails";
 import "./App.css";
 
 function Home() {
   return (
     <div>
       <h1>Welcome to My React Application!</h1>
-      <p>This is my Week 1 project for INT304.</p>
+      <p>This is my INT304 Employee Management System.</p>
     </div>
   );
 }
@@ -32,6 +40,28 @@ function Contact() {
 }
 
 function App() {
+  const [employees, setEmployees] = useState(() => {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem("employees") || "[]"
+      );
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const handleEmployeeAdded = () => {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem("employees") || "[]"
+      );
+      setEmployees(Array.isArray(saved) ? saved : []);
+    } catch {
+      setEmployees([]);
+    }
+  };
+
   return (
     <BrowserRouter>
       <div className="App">
@@ -46,7 +76,28 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/employee" element={<EmployeeForm />} />
+
+          <Route
+            path="/employee"
+            element={
+              <>
+                <EmployeeForm
+                  onEmployeeAdded={handleEmployeeAdded}
+                />
+                <EmployeeList employees={employees} />
+              </>
+            }
+          />
+
+          <Route
+            path="/employees"
+            element={<EmployeeList employees={employees} />}
+          />
+
+          <Route
+            path="/employees/:id"
+            element={<EmployeeDetails employees={employees} />}
+          />
         </Routes>
       </div>
     </BrowserRouter>

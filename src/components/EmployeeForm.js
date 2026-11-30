@@ -30,9 +30,16 @@ class EmployeeForm extends React.Component {
       department: this.state.department
     };
 
-    const savedEmployees = JSON.parse(
-      localStorage.getItem("employees") || "[]"
-    );
+    let savedEmployees = [];
+
+    try {
+      const stored = JSON.parse(
+        localStorage.getItem("employees") || "[]"
+      );
+      savedEmployees = Array.isArray(stored) ? stored : [];
+    } catch {
+      savedEmployees = [];
+    }
 
     savedEmployees.push(employee);
 
@@ -40,6 +47,10 @@ class EmployeeForm extends React.Component {
       "employees",
       JSON.stringify(savedEmployees)
     );
+
+    if (this.props.onEmployeeAdded) {
+      this.props.onEmployeeAdded();
+    }
 
     alert("Employee saved successfully!");
 
