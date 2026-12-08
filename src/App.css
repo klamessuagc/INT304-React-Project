@@ -36,3 +36,23 @@
     transform: rotate(360deg);
   }
 }
+
+/* Final Project - Responsive Navigation */
+
+.App {
+  min-height: 100vh;
+}
+
+.App nav {
+  padding: 15px;
+  text-align: center;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .App nav {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
